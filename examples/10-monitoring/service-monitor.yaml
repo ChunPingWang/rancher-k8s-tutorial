@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: nginx-monitor
+  labels:
+    release: rancher-monitoring
+spec:
+  selector:
+    matchLabels:
+      app: nginx
+  endpoints:
+    - port: metrics
+      interval: 30s
+      path: /metrics

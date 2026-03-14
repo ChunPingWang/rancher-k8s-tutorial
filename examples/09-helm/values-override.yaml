@@ -1,0 +1,39 @@
+# Helm chart values override example
+# 以 WordPress Helm Chart 為例
+
+replicaCount: 2
+
+image:
+  repository: bitnami/wordpress
+  tag: "6.4"
+  pullPolicy: IfNotPresent
+
+service:
+  type: LoadBalancer
+  port: 80
+
+ingress:
+  enabled: true
+  hostname: blog.example.com
+  ingressClassName: nginx
+  tls: true
+
+persistence:
+  enabled: true
+  storageClass: longhorn
+  size: 10Gi
+
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "200m"
+  limits:
+    memory: "512Mi"
+    cpu: "500m"
+
+mariadb:
+  primary:
+    persistence:
+      enabled: true
+      storageClass: longhorn
+      size: 10Gi
